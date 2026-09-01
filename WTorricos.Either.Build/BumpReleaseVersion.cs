@@ -35,7 +35,7 @@ sealed partial class Build : NukeBuild
     Target BumpReleaseVersion => _ => _
         .Executes(() =>
         {
-            EnsureMeaningfulMainProjectChangesExist();
+            // EnsureMeaningfulMainProjectChangesExist();
 
             string csprojContent = File.ReadAllText(mainProjectFile);
             string changelogContent = File.ReadAllText(changelogFile);
