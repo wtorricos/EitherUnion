@@ -11,7 +11,7 @@
 
 ## Architecture
 
-- This is a .NET library that targets `net11.0` preview tooling in `src\WTorricos.Either\WTorricos.Either.csproj` and packs as `WTorricos.EitherUnion`.
+- This is a .NET library that targets stable `net11.0` in `src\WTorricos.Either\WTorricos.Either.csproj` and packs as `WTorricos.EitherUnion`.
 - `src\WTorricos.Either\IEither.cs` defines the core `IEither<T>` union.
 - `src\WTorricos.Either\Ok.cs`, `Failure.cs`, `Detail.cs`, and `Severity.cs` define the public result and error types.
 - `src\WTorricos.Either\IEitherExtensions.cs` contains the main fluent API: `Map`, `FlatMap`, `Flatten`, `MapFailure`, `Match`, `Inspect`, `Tap`, `OnFailure`, `Filter`, `FromNullable`, `GetValueOrThrow`, and `Void`.

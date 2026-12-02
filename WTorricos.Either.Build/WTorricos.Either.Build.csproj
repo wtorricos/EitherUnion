@@ -5,7 +5,6 @@
     <TargetFramework>net11.0</TargetFramework>
     <RootNamespace></RootNamespace>
     <AssemblyName>WTorricos.Either.Build</AssemblyName>
-    <LangVersion>preview</LangVersion>
     <NoWarn>CS0649;CS0169,CA1050,CA2211,CA1822</NoWarn>
     <NukeRootDirectory>..</NukeRootDirectory>
     <NukeScriptDirectory>..</NukeScriptDirectory>

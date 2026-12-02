@@ -8,7 +8,6 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Nuke.Common;
 using Nuke.Common.IO;
-using Nuke.Common.Tooling;
 using Serilog;
 
 sealed partial class Build : NukeBuild
@@ -16,13 +15,6 @@ sealed partial class Build : NukeBuild
     static readonly Regex versionRegex = CreateVersionRegex();
     static readonly AbsolutePath mainProjectFile = RootDirectory / "src" / "WTorricos.Either" / "WTorricos.Either.csproj";
     static readonly AbsolutePath changelogFile = RootDirectory / "CHANGELOG.md";
-    static readonly string[] meaningfulChangePaths =
-    [
-        "src/WTorricos.Either",
-        "Directory.Build.props",
-        "Directory.Packages.props",
-        "global.json"
-    ];
     const string ChangelogSectionPattern = "## [";
 
     [Parameter(description: "Emit preview package version (x.y.z-preview.1) instead of stable (x.y.z).")]
@@ -146,26 +138,6 @@ sealed partial class Build : NukeBuild
                 $"Invalid ChangelogDate '{inputDate}'. Expected format yyyy-MM-dd.");
 
         return parsedDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-    }
-
-    static void EnsureMeaningfulMainProjectChangesExist()
-    {
-        string pathspecArgs = string.Join(" ", meaningfulChangePaths);
-        IReadOnlyCollection<Output> output = ProcessTasks
-            .StartProcess(
-                toolPath: "git",
-                arguments: $"--no-pager status --porcelain -- {pathspecArgs}",
-                workingDirectory: RootDirectory)
-            .AssertZeroExitCode()
-            .Output;
-
-        bool hasMeaningfulChanges = output.Any(line => !string.IsNullOrWhiteSpace(line.Text));
-
-        if (!hasMeaningfulChanges)
-        {
-            throw new InvalidOperationException(
-                "Version bump blocked: no meaningful changes detected in src/WTorricos.Either/**, Directory.Build.props, Directory.Packages.props, or global.json.");
-        }
     }
 
     static void WriteFilesAtomically(params (AbsolutePath Path, string Content)[] files)

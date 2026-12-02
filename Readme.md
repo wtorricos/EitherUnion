@@ -128,4 +128,4 @@ dotnet test tests\WTorricos.Either.UnitTests\WTorricos.Either.UnitTests.csproj
 ./build.cmd CiBuildAndTest
 ```
 
-The library targets `net11.0` preview tooling in this repository and packs as `WTorricos.EitherUnion`.
+The library targets stable `net11.0` and packs as `WTorricos.EitherUnion`.
